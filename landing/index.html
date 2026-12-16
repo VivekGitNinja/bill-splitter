@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Split — Split bills. Not friendships.</title>
+<meta name="description" content="Split is a free bill-splitting app for groups: track shared expenses, settle up with UTR-verified payments, and keep receipts for every rupee. No sign-up, works in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFD60A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%23000'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000; --ink:#050505; --white:#fff;
+    --w70:rgba(255,255,255,.7); --w50:rgba(255,255,255,.5); --w18:rgba(255,255,255,.18); --w10:rgba(255,255,255,.10); --w06:rgba(255,255,255,.06);
+    --yellow:#FFD60A; --yellow-dim:rgba(255,214,10,.14);
+    --glass-bg:rgba(255,255,255,.08); --glass-border:rgba(255,255,255,.16);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;
+    --font-d:"Space Grotesk","Inter",sans-serif;
+    --font-s:"Instrument Serif",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--black);color:var(--white);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--yellow);color:#000}
+  :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+  .serif{font-family:var(--font-s);font-style:italic;font-weight:400;color:var(--yellow)}
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;inset:14px 0 auto 0;z-index:80;display:flex;justify-content:center;pointer-events:none;padding:0 14px}
+  .nav-inner{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:8px;border-radius:999px;background:rgba(10,10,10,.55);border:1px solid var(--glass-border);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px rgba(0,0,0,.45);max-width:100%}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--font-d);font-weight:700;font-size:19px;padding:0 12px 0 6px;min-height:44px}
+  .logo-mark{width:32px;height:32px;border-radius:10px;background:var(--yellow);color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .nav a.link{color:var(--w70);text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;transition:.25s}
+  .nav a.link:hover{color:#fff;background:var(--w06)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;font-family:var(--font);font-weight:700;cursor:pointer;text-decoration:none;transition:filter .25s,transform .15s,background .25s;min-height:48px}
+  .btn:active{transform:scale(.98)}
+  .btn-yellow{background:var(--yellow);color:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 34px rgba(255,214,10,.22)}
+  .btn-yellow:hover{filter:brightness(1.07)}
+  .btn-glass{background:var(--glass-bg);color:#fff;border:1px solid var(--glass-border);backdrop-filter:blur(16px)}
+  .btn-glass:hover{background:rgba(255,255,255,.14)}
+  .nav .btn{padding:0 22px;font-size:15px}
+  @media (max-width:720px){.nav a.link{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:130px 0 70px}
+  .hero-bg{position:absolute;inset:0;background:
+    radial-gradient(58% 44% at 78% 8%, rgba(255,214,10,.17), transparent 62%),
+    radial-gradient(46% 40% at 8% 88%, rgba(255,214,10,.07), transparent 60%),
+    radial-gradient(70% 60% at 50% 120%, rgba(255,255,255,.05), transparent 60%),
+    #000}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(75% 65% at 50% 40%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(75% 65% at 50% 40%,#000 30%,transparent 100%)}
+  .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,70px);align-items:center;width:100%}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--yellow);border:1px solid rgba(255,214,10,.35);background:var(--yellow-dim);padding:9px 16px;border-radius:999px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,214,10,.5)}70%{box-shadow:0 0 0 8px rgba(255,214,10,0)}100%{box-shadow:0 0 0 0 rgba(255,214,10,0)}}
+  h1{font-family:var(--font-d);font-weight:700;font-size:clamp(46px,7.2vw,96px);line-height:.98;letter-spacing:-.035em;margin-top:24px}
+  .hero-sub{color:var(--w70);font-size:clamp(16px,1.8vw,19.5px);max-width:540px;margin-top:22px}
+  .hero-sub b{color:#fff;font-weight:600}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .hero-ctas .btn{padding:0 30px;font-size:16.5px;min-height:56px}
+  .hero-proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--w50);font-size:13.5px}
+  .hero-proof span{display:inline-flex;align-items:center;gap:7px}
+  .hero-proof svg{color:var(--yellow)}
+
+  /* phone mockup */
+  .stage{position:relative;display:flex;justify-content:center;perspective:1200px}
+  .phone{
+    width:min(330px,84vw);aspect-ratio:9/19.2;border-radius:52px;padding:11px;position:relative;
+    background:linear-gradient(160deg,#2a2a2c,#0c0c0d 40%,#1c1c1e);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 60px 120px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.25);
+    transform-style:preserve-3d;will-change:transform;
+  }
+  .phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:999px;background:#000;z-index:5}
+  .screen{width:100%;height:100%;border-radius:42px;overflow:hidden;background:radial-gradient(120% 70% at 50% -10%,#1a1a1c,#000 60%);padding:52px 18px 18px;display:flex;flex-direction:column;gap:12px;position:relative}
+  .scr-head{display:flex;justify-content:space-between;align-items:center}
+  .scr-head .t{font-family:var(--font-d);font-weight:700;font-size:19px}
+  .scr-head .t small{display:block;font-family:var(--font);font-weight:500;font-size:11px;color:var(--w50)}
+  .avatar-stack{display:flex}
+  .avatar-stack i{width:28px;height:28px;border-radius:50%;border:2px solid #000;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#000;margin-left:-8px}
+  .balance-card{border-radius:24px;padding:18px;background:linear-gradient(140deg,var(--yellow),#f5c400);color:#000;box-shadow:0 18px 36px rgba(255,214,10,.22)}
+  .balance-card .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+  .balance-card .amt{font-family:var(--font-d);font-weight:700;font-size:36px;letter-spacing:-.02em;line-height:1.1}
+  .balance-card .row{display:flex;gap:8px;margin-top:12px}
+  .balance-card .pill{flex:1;background:rgba(0,0,0,.12);border-radius:14px;padding:8px 10px;font-size:11px;font-weight:600}
+  .balance-card .pill b{display:block;font-size:14px}
+  .scr-sec{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--w50);margin-top:4px}
+  .exp{display:flex;align-items:center;gap:11px;background:var(--w06);border:1px solid var(--w10);border-radius:18px;padding:11px 13px}
+  .exp .ic{width:38px;height:38px;border-radius:12px;background:var(--w10);display:flex;align-items:center;justify-content:center;color:var(--yellow);flex:0 0 auto}
+  .exp .nm{font-size:13.5px;font-weight:600;line-height:1.25}
+  .exp .mt{font-size:11px;color:var(--w50)}
+  .exp .vl{margin-left:auto;text-align:right;font-family:var(--font-d);font-weight:700;font-size:14.5px}
+  .exp .vl small{display:block;font-family:var(--font);font-weight:600;font-size:10px}
+  .pos{color:#4ade80}.neg{color:#f87171}
+  .settle-btn{margin-top:auto;background:var(--yellow);color:#000;border-radius:999px;text-align:center;font-weight:800;font-size:15px;padding:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .tabbar-mini{display:flex;justify-content:space-around;background:rgba(255,255,255,.07);border:1px solid var(--w10);border-radius:26px;padding:10px 6px;color:var(--w50)}
+  .tabbar-mini svg{display:block}
+  .tabbar-mini .on{color:var(--yellow)}
+
+  .float-card{
+    position:absolute;z-index:3;border-radius:20px;padding:14px 16px;max-width:250px;
+    background:rgba(18,18,20,.72);border:1px solid var(--glass-border);
+    backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 26px 54px rgba(0,0,0,.5);
+    animation:floaty 6.5s ease-in-out infinite alternate;will-change:transform;
+  }
+  @keyframes floaty{from{margin-top:0}to{margin-top:-14px}}
+  .float-card .fc-t{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--w50);display:flex;align-items:center;gap:7px}
+  .float-card .fc-b{font-size:14px;font-weight:600;margin-top:5px;line-height:1.4}
+  .float-card .fc-b b{color:var(--yellow)}
+  .fc-receipt{left:-6%;top:9%;animation-duration:7s}
+  .fc-paid{right:-4%;top:38%;animation-duration:5.8s;animation-delay:-2s}
+  .fc-activity{left:-2%;bottom:7%;animation-duration:8s;animation-delay:-4s}
+  .stamp{display:inline-block;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#000;background:#4ade80;border-radius:6px;padding:3px 8px;transform:rotate(-3deg)}
+  @media (max-width:1080px){.fc-activity{display:none}}
+  @media (max-width:920px){
+    .hero-inner{grid-template-columns:1fr;text-align:center}
+    .hero-sub{margin-left:auto;margin-right:auto}
+    .hero-ctas,.hero-proof{justify-content:center}
+    .stage{margin-top:14px}
+    .fc-receipt{left:0}.fc-paid{right:0}
+  }
+  @media (max-width:560px){.float-card{max-width:200px;padding:11px 13px}.fc-receipt{top:2%}.fc-paid{top:52%}}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--w10);border-bottom:1px solid var(--w10);overflow:hidden;padding:16px 0;background:rgba(255,255,255,.02)}
+  .marquee-track{display:flex;width:max-content;animation:marq 30s linear infinite}
+  .marquee-track span{font-family:var(--font-d);font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--w50);white-space:nowrap;padding-right:16px}
+  .marquee-track i{font-style:normal;color:var(--yellow);padding-right:16px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  .section{padding:clamp(76px,12vh,140px) 0}
+  .kicker{font-family:var(--font-d);font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--yellow)}
+  h2{font-family:var(--font-d);font-weight:700;font-size:clamp(34px,5.4vw,64px);line-height:1.04;letter-spacing:-.03em;margin-top:14px}
+  .section-sub{color:var(--w70);font-size:17px;max-width:620px;margin-top:16px}
+  .center{text-align:center}
+  .center .section-sub{margin-left:auto;margin-right:auto}
+
+  /* bento features */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:48px}
+  .card{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--w10);border-radius:28px;padding:28px;position:relative;overflow:hidden;transition:transform .4s var(--ease),border-color .4s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,214,10,.35)}
+  .card .ic{width:48px;height:48px;border-radius:15px;background:var(--yellow-dim);border:1px solid rgba(255,214,10,.3);display:flex;align-items:center;justify-content:center;color:var(--yellow)}
+  .card h3{font-family:var(--font-d);font-size:21px;font-weight:700;margin-top:16px;letter-spacing:-.01em}
+  .card p{color:var(--w70);font-size:14.5px;margin-top:8px}
+  .c-wide{grid-column:span 4}.c-half{grid-column:span 3}.c-third{grid-column:span 2}
+  @media (max-width:920px){.c-wide,.c-half{grid-column:span 6}.c-third{grid-column:span 3}}
+  @media (max-width:600px){.c-third{grid-column:span 6}}
+  .flow{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .flow .step{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.4);border:1px solid var(--w10);border-radius:999px;padding:9px 15px 9px 9px;font-size:13px;font-weight:600}
+  .flow .step i{width:24px;height:24px;border-radius:50%;background:var(--yellow);color:#000;font-style:normal;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .flow .arr{color:var(--w50)}
+  .mini-rows{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+  .mini-row{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.35);border:1px solid var(--w10);border-radius:14px;padding:10px 14px;font-size:13px}
+  .mini-row b{font-family:var(--font-d)}
+  .tag{font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+  .tag-pending{background:rgba(255,214,10,.16);color:var(--yellow);border:1px solid rgba(255,214,10,.35)}
+  .tag-done{background:rgba(74,222,128,.14);color:#4ade80;border:1px solid rgba(74,222,128,.35)}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
+  .step-card{border:1px solid var(--w10);border-radius:28px;padding:30px;background:linear-gradient(170deg,rgba(255,255,255,.05),transparent)}
+  .step-num{font-family:var(--font-s);font-style:italic;font-size:52px;color:var(--yellow);line-height:1}
+  .step-card h3{font-family:var(--font-d);font-size:22px;font-weight:700;margin-top:14px}
+  .step-card p{color:var(--w70);font-size:14.5px;margin-top:8px}
+
+  /* receipt showcase */
+  .receipt-sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+  @media (max-width:920px){.receipt-sec{grid-template-columns:1fr}}
+  .receipt{
+    background:linear-gradient(170deg,#17171a,#0a0a0b);border:1px solid var(--w18);border-radius:26px;padding:28px;
+    box-shadow:0 40px 90px rgba(0,0,0,.55);position:relative;transform:rotate(-1.6deg);
+  }
+  .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:radial-gradient(circle at 10px -4px,transparent 9px,#0a0a0b 10px);background-size:20px 14px;opacity:.9}
+  .receipt .r-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--w18);padding-bottom:16px}
+  .receipt .r-head .t{font-family:var(--font-d);font-weight:700;font-size:18px}
+  .receipt .r-head .t small{display:block;font-family:var(--font);font-weight:500;font-size:11px;color:var(--w50);letter-spacing:.1em;text-transform:uppercase}
+  .receipt .amt{font-family:var(--font-d);font-weight:700;font-size:44px;letter-spacing:-.02em;margin-top:18px}
+  .receipt .amt small{font-size:14px;color:var(--w50);font-weight:500}
+  .r-rows{margin-top:16px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+  .r-rows div{display:flex;justify-content:space-between;gap:14px}
+  .r-rows span{color:var(--w50)}
+  .r-rows b{font-family:var(--font-d);font-weight:600;text-align:right}
+  .r-stamp{position:absolute;right:22px;top:96px;font-size:12px;font-weight:900;letter-spacing:.18em;color:#4ade80;border:2px solid #4ade80;border-radius:8px;padding:5px 10px;transform:rotate(8deg);opacity:.9}
+  .check-list{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:14px}
+  .check-list li{display:flex;gap:12px;align-items:flex-start;color:var(--w70);font-size:15.5px}
+  .check-list li b{color:#fff;font-weight:600}
+  .check-list .ck{width:24px;height:24px;border-radius:50%;background:var(--yellow-dim);border:1px solid rgba(255,214,10,.4);color:var(--yellow);display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:1px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--w10);border-radius:28px;overflow:hidden;margin-top:8px}
+  .stat{padding:30px 22px;text-align:center;background:rgba(255,255,255,.02)}
+  .stat + .stat{border-left:1px solid var(--w10)}
+  .stat .n{font-family:var(--font-d);font-weight:700;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em}
+  .stat .n em{font-style:normal;color:var(--yellow)}
+  .stat .l{color:var(--w50);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+  @media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--w10)}}
+
+  /* final CTA */
+  .final{position:relative;text-align:center;overflow:hidden}
+  .final::before{content:"";position:absolute;left:50%;top:58%;width:min(80vw,760px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,10,.16),transparent 62%);filter:blur(20px)}
+  .final h2{position:relative;font-size:clamp(40px,6.6vw,84px)}
+  .final .btn{position:relative;padding:0 38px;font-size:17.5px;min-height:60px;margin-top:34px}
+  .final p{position:relative;color:var(--w50);font-size:14px;margin-top:18px}
+
+  footer{border-top:1px solid var(--w10);padding:56px 0 40px;overflow:hidden}
+  .foot-word{font-family:var(--font-d);font-weight:700;font-size:clamp(70px,16vw,220px);line-height:.86;letter-spacing:-.03em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);user-select:none}
+  .foot-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:30px;color:var(--w50);font-size:13px}
+  .foot-meta a{color:var(--w70);text-decoration:none}
+  .foot-meta a:hover{color:var(--yellow)}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none}
+    .marquee-track{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class="logo" href="#"><span class="logo-mark">S</span>Split</a>
+    <a class="link" href="#features">Features</a>
+    <a class="link" href="#how">How it works</a>
+    <a class="link" href="#receipts">Receipts</a>
+    <a class="btn btn-yellow" href="app.html">Open App
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow rv in"><span class="dot"></span>Free · No sign-up · Works in your browser</span>
+      <h1>Split bills.<br><span class="serif">Not friendships.</span></h1>
+      <p class="hero-sub">Group trips, flat dinners, office lunches — Split tracks who paid what, works out <b>who owes whom</b>, and verifies every settlement with a <b>UTR-backed receipt</b>. No more awkward "bhai, paise?" chats.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-yellow" href="app.html">Open Split — it's free
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-glass" href="#how">See how it works</a>
+      </div>
+      <div class="hero-proof">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>UTR-verified payments</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Receipts for every rupee</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your data stays on your device</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="phone" id="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="scr-head">
+            <div class="t">Goa Trip<small>6 members · March</small></div>
+            <div class="avatar-stack">
+              <i style="background:#FFD60A">V</i><i style="background:#fff">R</i><i style="background:#fca5a5">A</i><i style="background:#93c5fd">K</i>
+            </div>
+          </div>
+          <div class="balance-card">
+            <div class="lbl">You are owed</div>
+            <div class="amt">₹4,250</div>
+            <div class="row">
+              <div class="pill">You get back<b>₹4,250</b></div>
+              <div class="pill">You owe<b>₹0</b></div>
+            </div>
+          </div>
+          <div class="scr-sec">Recent expenses</div>
+          <div class="exp">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M4 11v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8"/></svg></span>
+            <div><div class="nm">Beach shack dinner</div><div class="mt">Paid by you · split 6 ways</div></div>
+            <div class="vl">₹3,600<small class="pos">+₹3,000</small></div>
+          </div>
+          <div class="exp">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17h14M6 17l1.5-6A2 2 0 0 1 9.4 9.5h5.2a2 2 0 0 1 1.9 1.5L18 17M7 20v-3m10 3v-3"/></svg></span>
+            <div><div class="nm">Airport cab</div><div class="mt">Paid by Rohan · split 4 ways</div></div>
+            <div class="vl">₹1,200<small class="neg">−₹300</small></div>
+          </div>
+          <div class="exp">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+            <div><div class="nm">Villa booking</div><div class="mt">Paid by you · split 6 ways</div></div>
+            <div class="vl">₹9,000<small class="pos">+₹7,500</small></div>
+          </div>
+          <div class="settle-btn">Settle up</div>
+          <div class="tabbar-mini">
+            <span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-card fc-receipt" data-depth="22" aria-hidden="true">
+        <div class="fc-t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/></svg>Receipt · Payment ID SPL-4821</div>
+        <div class="fc-b">Rohan → You · <b>₹1,250</b><br>UTR 402918775634</div>
+        <span class="stamp">CONFIRMED</span>
+      </div>
+      <div class="float-card fc-paid" data-depth="38" aria-hidden="true">
+        <div class="fc-t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Payment received</div>
+        <div class="fc-b">Aisha paid you <b>₹300</b> for the airport cab</div>
+      </div>
+      <div class="float-card fc-activity" data-depth="30" aria-hidden="true">
+        <div class="fc-t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Activity</div>
+        <div class="fc-b">Karan marked <b>₹450</b> paid · awaiting your confirmation</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">Features</p>
+      <h2>Everything a group needs.<br><span class="serif">Nothing it doesn't.</span></h2>
+      <p class="section-sub">Built for real Indian group life — UPI payments, UTR numbers, and friends who swear they "already paid". Split keeps the proof.</p>
+    </div>
+    <div class="bento">
+      <article class="card c-wide rv">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>Two-step UTR verification</h3>
+        <p>Paying isn't "done" until it's proven. The payer marks a payment with its UTR number, it stays <b>Pending</b>, and only the receiver's confirmation closes it — with a receipt showing both timestamps.</p>
+        <div class="flow">
+          <span class="step"><i>1</i>Mark paid + UTR</span><span class="arr">→</span>
+          <span class="step"><i>2</i>Receiver confirms</span><span class="arr">→</span>
+          <span class="step"><i>3</i>Receipt issued</span>
+        </div>
+        <div class="mini-rows">
+          <div class="mini-row"><span>Karan → You · ₹450 · UTR 4029…5634</span><span class="tag tag-pending">Pending</span></div>
+          <div class="mini-row"><span>Rohan → You · ₹1,250 · UTR 4029…7756</span><span class="tag tag-done">Confirmed</span></div>
+        </div>
+      </article>
+      <article class="card c-third rv rv-d1">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+        <h3>Groups &amp; members</h3>
+        <p>Trips, flats, office teams — create a group, add members, and every expense lands in the right place with live balances.</p>
+      </article>
+      <article class="card c-third rv">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h13M8 12h13M8 17h13M3.5 7h.01M3.5 12h.01M3.5 17h.01"/></svg></span>
+        <h3>Smart settle-up</h3>
+        <p>Split works out the simplest set of payments that clears everyone — fewest transfers, zero confusion about who pays whom.</p>
+      </article>
+      <article class="card c-third rv rv-d1">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg></span>
+        <h3>Activity feed</h3>
+        <p>Every expense, payment and confirmation logged with date and time. The group's memory — so nobody has to be.</p>
+      </article>
+      <article class="card c-third rv rv-d2">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>
+        <h3>Insights &amp; budgets</h3>
+        <p>See where the group's money goes, track a monthly budget, and spot the one friend who always "forgets" their wallet.</p>
+      </article>
+      <article class="card c-half rv">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></span>
+        <h3>Real CSV export</h3>
+        <p>Download the full expense and settlement history as a proper CSV — open it in Excel or Sheets, share it with the group, keep it forever.</p>
+      </article>
+      <article class="card c-half rv rv-d1">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <h3>Private by design</h3>
+        <p>No account, no sign-up, no ads. Your groups and expenses live in your browser's storage on your device — Split never sees your money data.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="center rv">
+      <p class="kicker">How it works</p>
+      <h2>Settled in <span class="serif">three steps.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step-card rv">
+        <div class="step-num">01</div>
+        <h3>Add the expense</h3>
+        <p>Who paid, how much, split with whom. Balances update instantly for the whole group — no calculator, no spreadsheet.</p>
+      </div>
+      <div class="step-card rv rv-d1">
+        <div class="step-num">02</div>
+        <h3>Pay &amp; mark with UTR</h3>
+        <p>Pay over UPI like you always do, then mark it paid in Split with the payment's UTR number. It shows as Pending.</p>
+      </div>
+      <div class="step-card rv rv-d2">
+        <div class="step-num">03</div>
+        <h3>Receiver confirms</h3>
+        <p>The receiver confirms the money arrived. Split issues a receipt with Payment ID, UTR and both timestamps. Done — provably.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="receipts" style="padding-top:0">
+  <div class="wrap receipt-sec">
+    <div class="rv">
+      <p class="kicker">Receipts</p>
+      <h2>Proof, not <span class="serif">promises.</span></h2>
+      <p class="section-sub">Every confirmed settlement generates a receipt your whole group can trust. Screenshot it, share it, end the argument before it starts.</p>
+      <ul class="check-list">
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Payment ID + UTR</b> on every receipt — traceable to the actual bank transaction.</span></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Both timestamps</b> — when it was marked paid and when it was confirmed.</span></li>
+        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Pending until confirmed</b> — nobody can fake a payment and vanish.</span></li>
+      </ul>
+      <a class="btn btn-yellow" href="app.html" style="padding:0 28px;margin-top:30px">Try it with your group
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="receipt rv rv-d1" aria-hidden="true">
+      <span class="r-stamp">CONFIRMED</span>
+      <div class="r-head">
+        <div class="t">Split<small>Settlement receipt</small></div>
+        <span class="logo-mark">S</span>
+      </div>
+      <div class="amt">₹1,250 <small>Rohan → You</small></div>
+      <div class="r-rows">
+        <div><span>Payment ID</span><b>SPL-4821</b></div>
+        <div><span>UTR</span><b>402918775634</b></div>
+        <div><span>For</span><b>Goa Trip · Beach shack dinner</b></div>
+        <div><span>Marked paid</span><b>14 Mar, 9:42 PM</b></div>
+        <div><span>Confirmed</span><b>14 Mar, 9:47 PM</b></div>
+        <div><span>Status</span><b style="color:#4ade80">Settled ✓</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><div class="n"><em>2</em>-step</div><div class="l">UTR verification</div></div>
+      <div class="stat"><div class="n"><em>0</em></div><div class="l">Sign-ups needed</div></div>
+      <div class="stat"><div class="n"><em>100%</em></div><div class="l">Free forever</div></div>
+      <div class="stat"><div class="n"><em>1</em> tap</div><div class="l">CSV export</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section final">
+  <div class="wrap">
+    <p class="kicker rv">Ready when you are</p>
+    <h2 class="rv rv-d1">Your next group trip,<br><span class="serif">sorted.</span></h2>
+    <a class="btn btn-yellow rv rv-d2" href="app.html">Open Split now
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </a>
+    <p class="rv rv-d3">Free · No sign-up · Your data stays on your device</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-word" aria-hidden="true">SPLIT</div>
+    <div class="foot-meta">
+      <span>Split — a free bill splitter by <a href="https://github.com/VivekGitNinja" target="_blank" rel="noopener">Vivek Kumar Verma</a></span>
+      <span><a href="app.html">Open the app</a> · <a href="https://github.com/VivekGitNinja/bill-splitter" target="_blank" rel="noopener">GitHub repo</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* marquee */
+(function(){
+  var items = ['Groups','UTR-verified payments','Receipts','Activity feed','Smart settle-up','CSV export','Insights','No sign-up'];
+  var seq = items.map(function(t){ return '<span>' + t + '</span><i>✦</i>'; }).join('');
+  document.getElementById('marqueeTrack').innerHTML = seq + seq;
+})();
+
+/* reveal on scroll */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+/* phone 3D tilt + floating-card parallax */
+if (!reduced){
+  var phone = document.getElementById('phone');
+  var stage = document.getElementById('stage');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.float-card'));
+  var tx = 0, ty = 0, cx = 0, cy = 0;
+  window.addEventListener('pointermove', function(e){
+    tx = e.clientX / window.innerWidth - 0.5;
+    ty = e.clientY / window.innerHeight - 0.5;
+  }, { passive: true });
+  (function loop(){
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+    if (phone) phone.style.transform = 'rotateY(' + (cx * 14).toFixed(2) + 'deg) rotateX(' + (-cy * 10).toFixed(2) + 'deg)';
+    cards.forEach(function(c){
+      var d = +c.dataset.depth || 24;
+      c.style.transform = 'translate3d(' + (-cx * d).toFixed(1) + 'px,' + (-cy * d).toFixed(1) + 'px,0)';
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>
