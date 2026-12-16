@@ -219,7 +219,8 @@
   .foot-meta a:hover{color:var(--yellow)}
 
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+    *,*::before,*::after{animation-duration:.01ms;transition-duration:.01ms}
+    .float-card,.eyebrow .dot{animation:none}
     html{scroll-behavior:auto}
     .rv{opacity:1;transform:none}
     .marquee-track{animation:none}
@@ -230,12 +231,12 @@
 
 <nav class="nav" aria-label="Main">
   <div class="nav-inner">
-    <a class="logo" href="#"><span class="logo-mark">S</span>Split</a>
+    <a class="logo" href="index.html"><span class="logo-mark">S</span>Split</a>
     <a class="link" href="#features">Features</a>
     <a class="link" href="#how">How it works</a>
     <a class="link" href="#receipts">Receipts</a>
     <a class="btn btn-yellow" href="app.html">Open App
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
     </a>
   </div>
 </nav>
@@ -250,14 +251,14 @@
       <p class="hero-sub">Group trips, flat dinners, office lunches — Split tracks who paid what, works out <b>who owes whom</b>, and verifies every settlement with a <b>UTR-backed receipt</b>. No more awkward "bhai, paise?" chats.</p>
       <div class="hero-ctas">
         <a class="btn btn-yellow" href="app.html">Open Split — it's free
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
         </a>
         <a class="btn btn-glass" href="#how">See how it works</a>
       </div>
       <div class="hero-proof">
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>UTR-verified payments</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Receipts for every rupee</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your data stays on your device</span>
+        <span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>UTR-verified payments</span>
+        <span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Receipts for every rupee</span>
+        <span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your data stays on your device</span>
       </div>
     </div>
 
@@ -280,41 +281,41 @@
           </div>
           <div class="scr-sec">Recent expenses</div>
           <div class="exp">
-            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M4 11v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8"/></svg></span>
+            <span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M4 11v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8"/></svg></span>
             <div><div class="nm">Beach shack dinner</div><div class="mt">Paid by you · split 6 ways</div></div>
             <div class="vl">₹3,600<small class="pos">+₹3,000</small></div>
           </div>
           <div class="exp">
-            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17h14M6 17l1.5-6A2 2 0 0 1 9.4 9.5h5.2a2 2 0 0 1 1.9 1.5L18 17M7 20v-3m10 3v-3"/></svg></span>
+            <span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17h14M6 17l1.5-6A2 2 0 0 1 9.4 9.5h5.2a2 2 0 0 1 1.9 1.5L18 17M7 20v-3m10 3v-3"/></svg></span>
             <div><div class="nm">Airport cab</div><div class="mt">Paid by Rohan · split 4 ways</div></div>
             <div class="vl">₹1,200<small class="neg">−₹300</small></div>
           </div>
           <div class="exp">
-            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+            <span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
             <div><div class="nm">Villa booking</div><div class="mt">Paid by you · split 6 ways</div></div>
             <div class="vl">₹9,000<small class="pos">+₹7,500</small></div>
           </div>
           <div class="settle-btn">Settle up</div>
           <div class="tabbar-mini">
-            <span class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>
-            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
-            <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>
+            <span class="on"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>
+            <span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            <span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>
           </div>
         </div>
       </div>
 
       <div class="float-card fc-receipt" data-depth="22" aria-hidden="true">
-        <div class="fc-t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/></svg>Receipt · Payment ID SPL-4821</div>
+        <div class="fc-t"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/></svg>Receipt · Payment ID SPL-4821</div>
         <div class="fc-b">Rohan → You · <b>₹1,250</b><br>UTR 402918775634</div>
         <span class="stamp">CONFIRMED</span>
       </div>
       <div class="float-card fc-paid" data-depth="38" aria-hidden="true">
-        <div class="fc-t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Payment received</div>
+        <div class="fc-t"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Payment received</div>
         <div class="fc-b">Aisha paid you <b>₹300</b> for the airport cab</div>
       </div>
       <div class="float-card fc-activity" data-depth="30" aria-hidden="true">
-        <div class="fc-t"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Activity</div>
+        <div class="fc-t"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Activity</div>
         <div class="fc-b">Karan marked <b>₹450</b> paid · awaiting your confirmation</div>
       </div>
     </div>
@@ -332,7 +333,7 @@
     </div>
     <div class="bento">
       <article class="card c-wide rv">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
         <h3>Two-step UTR verification</h3>
         <p>Paying isn't "done" until it's proven. The payer marks a payment with its UTR number, it stays <b>Pending</b>, and only the receiver's confirmation closes it — with a receipt showing both timestamps.</p>
         <div class="flow">
@@ -346,32 +347,32 @@
         </div>
       </article>
       <article class="card c-third rv rv-d1">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
         <h3>Groups &amp; members</h3>
         <p>Trips, flats, office teams — create a group, add members, and every expense lands in the right place with live balances.</p>
       </article>
       <article class="card c-third rv">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h13M8 12h13M8 17h13M3.5 7h.01M3.5 12h.01M3.5 17h.01"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h13M8 12h13M8 17h13M3.5 7h.01M3.5 12h.01M3.5 17h.01"/></svg></span>
         <h3>Smart settle-up</h3>
         <p>Split works out the simplest set of payments that clears everyone — fewest transfers, zero confusion about who pays whom.</p>
       </article>
       <article class="card c-third rv rv-d1">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg></span>
         <h3>Activity feed</h3>
         <p>Every expense, payment and confirmation logged with date and time. The group's memory — so nobody has to be.</p>
       </article>
       <article class="card c-third rv rv-d2">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg></span>
         <h3>Insights &amp; budgets</h3>
         <p>See where the group's money goes, track a monthly budget, and spot the one friend who always "forgets" their wallet.</p>
       </article>
       <article class="card c-half rv">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></span>
         <h3>Real CSV export</h3>
         <p>Download the full expense and settlement history as a proper CSV — open it in Excel or Sheets, share it with the group, keep it forever.</p>
       </article>
       <article class="card c-half rv rv-d1">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
         <h3>Private by design</h3>
         <p>No account, no sign-up, no ads. Your groups and expenses live in your browser's storage on your device — Split never sees your money data.</p>
       </article>
@@ -412,12 +413,12 @@
       <h2>Proof, not <span class="serif">promises.</span></h2>
       <p class="section-sub">Every confirmed settlement generates a receipt your whole group can trust. Screenshot it, share it, end the argument before it starts.</p>
       <ul class="check-list">
-        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Payment ID + UTR</b> on every receipt — traceable to the actual bank transaction.</span></li>
-        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Both timestamps</b> — when it was marked paid and when it was confirmed.</span></li>
-        <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Pending until confirmed</b> — nobody can fake a payment and vanish.</span></li>
+        <li><span class="ck"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Payment ID + UTR</b> on every receipt — traceable to the actual bank transaction.</span></li>
+        <li><span class="ck"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Both timestamps</b> — when it was marked paid and when it was confirmed.</span></li>
+        <li><span class="ck"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Pending until confirmed</b> — nobody can fake a payment and vanish.</span></li>
       </ul>
       <a class="btn btn-yellow" href="app.html" style="padding:0 28px;margin-top:30px">Try it with your group
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
       </a>
     </div>
     <div class="receipt rv rv-d1" aria-hidden="true">
@@ -455,7 +456,7 @@
     <p class="kicker rv">Ready when you are</p>
     <h2 class="rv rv-d1">Your next group trip,<br><span class="serif">sorted.</span></h2>
     <a class="btn btn-yellow rv rv-d2" href="app.html">Open Split now
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
     </a>
     <p class="rv rv-d3">Free · No sign-up · Your data stays on your device</p>
   </div>
@@ -476,37 +477,47 @@
 var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* marquee */
-(function(){
+(()=> {
   var items = ['Groups','UTR-verified payments','Receipts','Activity feed','Smart settle-up','CSV export','Insights','No sign-up'];
-  var seq = items.map(function(t){ return '<span>' + t + '</span><i>✦</i>'; }).join('');
+  var seq = items.map((t) => `<span>${t}</span><i>✦</i>`).join('');
   document.getElementById('marqueeTrack').innerHTML = seq + seq;
 })();
 
 /* reveal on scroll */
-var io = new IntersectionObserver(function(entries){
-  entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+var io = new IntersectionObserver((entries)=> {
+  entries.forEach((e)=> { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
-document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+document.querySelectorAll('.rv').forEach((el)=> { io.observe(el); });
 
 /* phone 3D tilt + floating-card parallax */
-if (!reduced){
-  var phone = document.getElementById('phone');
-  var stage = document.getElementById('stage');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.float-card'));
-  var tx = 0, ty = 0, cx = 0, cy = 0;
-  window.addEventListener('pointermove', function(e){
-    tx = e.clientX / window.innerWidth - 0.5;
-    ty = e.clientY / window.innerHeight - 0.5;
-  }, { passive: true });
-  (function loop(){
-    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-    if (phone) phone.style.transform = 'rotateY(' + (cx * 14).toFixed(2) + 'deg) rotateX(' + (-cy * 10).toFixed(2) + 'deg)';
-    cards.forEach(function(c){
-      var d = +c.dataset.depth || 24;
-      c.style.transform = 'translate3d(' + (-cx * d).toFixed(1) + 'px,' + (-cy * d).toFixed(1) + 'px,0)';
-    });
-    requestAnimationFrame(loop);
-  })();
+var phone = document.getElementById('phone');
+var cards = Array.prototype.slice.call(document.querySelectorAll('.float-card'));
+var tx = 0;
+var ty = 0;
+var cx = 0;
+var cy = 0;
+function parallaxLoop() {
+  cx += (tx - cx) * 0.06;
+  cy += (ty - cy) * 0.06;
+  if (phone) {
+    phone.style.transform = `rotateY(${(cx * 14).toFixed(2)}deg) rotateX(${(-cy * 10).toFixed(2)}deg)`;
+  }
+  cards.forEach((c) => {
+    var d = +c.dataset.depth || 24;
+    c.style.transform = `translate3d(${(-cx * d).toFixed(1)}px,${(-cy * d).toFixed(1)}px,0)`;
+  });
+  requestAnimationFrame(parallaxLoop);
+}
+if (!reduced) {
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      tx = e.clientX / window.innerWidth - 0.5;
+      ty = e.clientY / window.innerHeight - 0.5;
+    },
+    { passive: true },
+  );
+  requestAnimationFrame(parallaxLoop);
 }
 </script>
 </body>
